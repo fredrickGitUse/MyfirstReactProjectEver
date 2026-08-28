@@ -33,9 +33,9 @@ export function Dashboard() {
       {/* ===== Main ===== */}
       <Main>
         <div className='mb-2 flex items-center justify-between space-y-2'>
-          <h1 className='text-2xl font-bold tracking-tight'>Dashboard</h1>
+          <h1 className='text-2xl font-bold tracking-tight'>Leave Overview</h1>
           <div className='flex items-center space-x-2'>
-            <Button>Download</Button>
+            <Button>Export report</Button>
           </div>
         </div>
         <Tabs
@@ -47,12 +47,7 @@ export function Dashboard() {
             <TabsList>
               <TabsTrigger value='overview'>Overview</TabsTrigger>
               <TabsTrigger value='analytics'>Analytics</TabsTrigger>
-              <TabsTrigger value='reports' disabled>
-                Reports
-              </TabsTrigger>
-              <TabsTrigger value='notifications' disabled>
-                Notifications
-              </TabsTrigger>
+              <TabsTrigger value='calendar'>Calendar</TabsTrigger>
             </TabsList>
           </div>
           <TabsContent value='overview' className='space-y-4'>
@@ -60,7 +55,7 @@ export function Dashboard() {
               <Card>
                 <CardHeader className='flex flex-row items-center justify-between space-y-0 pb-2'>
                   <CardTitle className='text-sm font-medium'>
-                    Total Revenue
+                    Annual Leave Balance
                   </CardTitle>
                   <svg
                     xmlns='http://www.w3.org/2000/svg'
@@ -76,16 +71,16 @@ export function Dashboard() {
                   </svg>
                 </CardHeader>
                 <CardContent>
-                  <div className='text-2xl font-bold'>$45,231.89</div>
+                  <div className='text-2xl font-bold'>18 days</div>
                   <p className='text-xs text-muted-foreground'>
-                    +20.1% from last month
+                    3 days remaining this quarter
                   </p>
                 </CardContent>
               </Card>
               <Card>
                 <CardHeader className='flex flex-row items-center justify-between space-y-0 pb-2'>
                   <CardTitle className='text-sm font-medium'>
-                    Subscriptions
+                    Pending Requests
                   </CardTitle>
                   <svg
                     xmlns='http://www.w3.org/2000/svg'
@@ -103,15 +98,17 @@ export function Dashboard() {
                   </svg>
                 </CardHeader>
                 <CardContent>
-                  <div className='text-2xl font-bold'>+2350</div>
+                  <div className='text-2xl font-bold'>+12</div>
                   <p className='text-xs text-muted-foreground'>
-                    +180.1% from last month
+                    5 waiting for manager approval
                   </p>
                 </CardContent>
               </Card>
               <Card>
                 <CardHeader className='flex flex-row items-center justify-between space-y-0 pb-2'>
-                  <CardTitle className='text-sm font-medium'>Sales</CardTitle>
+                  <CardTitle className='text-sm font-medium'>
+                    Approved This Month
+                  </CardTitle>
                   <svg
                     xmlns='http://www.w3.org/2000/svg'
                     viewBox='0 0 24 24'
@@ -127,16 +124,16 @@ export function Dashboard() {
                   </svg>
                 </CardHeader>
                 <CardContent>
-                  <div className='text-2xl font-bold'>+12,234</div>
+                  <div className='text-2xl font-bold'>84%</div>
                   <p className='text-xs text-muted-foreground'>
-                    +19% from last month
+                    14 approved requests this month
                   </p>
                 </CardContent>
               </Card>
               <Card>
                 <CardHeader className='flex flex-row items-center justify-between space-y-0 pb-2'>
                   <CardTitle className='text-sm font-medium'>
-                    Active Now
+                    Team Out of Office
                   </CardTitle>
                   <svg
                     xmlns='http://www.w3.org/2000/svg'
@@ -152,9 +149,9 @@ export function Dashboard() {
                   </svg>
                 </CardHeader>
                 <CardContent>
-                  <div className='text-2xl font-bold'>+573</div>
+                  <div className='text-2xl font-bold'>23 staff</div>
                   <p className='text-xs text-muted-foreground'>
-                    +201 since last hour
+                    6 on leave this week
                   </p>
                 </CardContent>
               </Card>
@@ -162,7 +159,7 @@ export function Dashboard() {
             <div className='grid grid-cols-1 gap-4 lg:grid-cols-7'>
               <Card className='col-span-1 lg:col-span-4'>
                 <CardHeader>
-                  <CardTitle>Overview</CardTitle>
+                  <CardTitle>Leave Trend</CardTitle>
                 </CardHeader>
                 <CardContent className='ps-2'>
                   <Overview />
@@ -170,9 +167,9 @@ export function Dashboard() {
               </Card>
               <Card className='col-span-1 lg:col-span-3'>
                 <CardHeader>
-                  <CardTitle>Recent Sales</CardTitle>
+                  <CardTitle>Recent Requests</CardTitle>
                   <CardDescription>
-                    You made 265 sales this month.
+                    Latest employee leave updates.
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
@@ -183,6 +180,11 @@ export function Dashboard() {
           </TabsContent>
           <TabsContent value='analytics' className='space-y-4'>
             <Analytics />
+          </TabsContent>
+          <TabsContent value='calendar' className='space-y-4'>
+            <div className='rounded-lg border border-dashed p-6 text-sm text-muted-foreground'>
+              Team calendar view for upcoming leave schedules and public holidays.
+            </div>
           </TabsContent>
         </Tabs>
       </Main>
@@ -198,20 +200,20 @@ const topNav = [
     disabled: false,
   },
   {
-    title: 'Customers',
-    href: 'dashboard/customers',
+    title: 'Requests',
+    href: 'dashboard/requests',
     isActive: false,
     disabled: true,
   },
   {
-    title: 'Products',
-    href: 'dashboard/products',
+    title: 'Calendar',
+    href: 'dashboard/calendar',
     isActive: false,
     disabled: true,
   },
   {
-    title: 'Settings',
-    href: 'dashboard/settings',
+    title: 'Policies',
+    href: 'dashboard/policies',
     isActive: false,
     disabled: true,
   },
